@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.15.0 - 2026-12-28
+
+- New `local-office`: rewrite MAS Go's built-in `office_read` capability as a DSH Go native plugin. Pick a Word / Excel / PPT / PDF / HTML / TXT file with the system picker, let the host's LibreOffice extract text into the panel, then copy it. Temp files are per-selection and removed after extraction.
+
 ## v0.14.0 - 2026-12-28
 
 - New `local-mas`: a DSH Go native panel for MAS Go, showing mood, bond, skills, memories, plan, chat count, API/development-server status, with start-server and copy-LAN-URL actions. The project path can be overridden with `MAS_GO_APP_DIR`.

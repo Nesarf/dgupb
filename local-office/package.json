@@ -1,0 +1,60 @@
+{
+  "name": "local-office",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "文档读取",
+      "en": "Doc Reader"
+    },
+    "icon": "document",
+    "capabilities": [
+      "files"
+    ],
+    "contributes": {
+      "composer.tools": [
+        {
+          "id": "office-tool",
+          "label": {
+            "zh": "文档",
+            "en": "Docs"
+          },
+          "icon": "document",
+          "panel": "office",
+          "requires": [
+            "files"
+          ]
+        }
+      ],
+      "panels": [
+        {
+          "id": "office",
+          "title": {
+            "zh": "文档读取",
+            "en": "Doc Reader"
+          },
+          "icon": "document",
+          "placement": [
+            "features",
+            "session.tab",
+            "chat.panel",
+            "plugin"
+          ],
+          "presentation": "sheet"
+        }
+      ]
+    }
+  },
+  "description": "用 DSH Go 宿主的 LibreOffice 读取手机里的 Word / Excel / PPT / PDF 文档文字。"
+}
