@@ -21,6 +21,7 @@ dsh-go useful plugin bundle：一组本地 dsh-go 原生插件，给手机 App �
 | `local-volcano` | 宿主观察：进程、负载、内存、磁盘 | 无 |
 | `local-lineweight` | 线稿：LineWeight 生成带笔压的矢量线稿 | LineWeight 仓库 + Python |
 | `local-sweeper` | 扫雷：字符画棋盘 + 形状提示统计，桌面版在 src/ | 无 |
+| `local-mas` | MAS Go：开发服务器状态、启动与局域网地址复制面板 | 无（开发服务器可选） |
 
 ## 安装
 

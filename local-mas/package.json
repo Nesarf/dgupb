@@ -1,0 +1,68 @@
+{
+  "name": "local-mas",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "MAS Go",
+      "en": "MAS Go"
+    },
+    "icon": "heart",
+    "contributes": {
+      "drawer.shortcuts": [
+        {
+          "id": "mas-open",
+          "label": {
+            "zh": "MAS Go",
+            "en": "MAS Go"
+          },
+          "icon": "heart",
+          "panel": "mas"
+        }
+      ],
+      "quickPanel.entries": [
+        {
+          "id": "mas-quick",
+          "label": {
+            "zh": "MAS Go",
+            "en": "MAS Go"
+          },
+          "subtitle": {
+            "zh": "Monika After Story",
+            "en": "Monika After Story"
+          },
+          "icon": "heart",
+          "panel": "mas"
+        }
+      ],
+      "panels": [
+        {
+          "id": "mas",
+          "title": {
+            "zh": "MAS Go · Monika",
+            "en": "MAS Go · Monika"
+          },
+          "icon": "heart",
+          "placement": [
+            "plugin",
+            "features",
+            "chat.panel"
+          ],
+          "presentation": "page"
+        }
+      ]
+    }
+  },
+  "description": "MAS Go（Monika After Story 独立客户端）在 DSH Go 中的原生面板与快捷入口。"
+}

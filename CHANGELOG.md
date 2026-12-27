@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.14.0 - 2026-12-28
+
+- New `local-mas`: a DSH Go native panel for MAS Go, showing mood, bond, skills, memories, plan, chat count, API/development-server status, with start-server and copy-LAN-URL actions. The project path can be overridden with `MAS_GO_APP_DIR`.
+
 ## v0.13.0 - 2026-11-26
 
 - `devkit/ffbuild` can now ship ffmpeg inside an Android app. Four things had to be
