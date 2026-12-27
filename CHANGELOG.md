@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.16.0 - 2026-12-28
+
+- Update every legacy `local-*` plugin's `engines.dsh` to accept the current `0.3.0-alpha.1 – <0.4.0-0` line, so DSH Go 0.3.0-rc.2 no longer denies them on profile startup.
+- `local-sweeper`: use the supported `puzzle` icon instead of the unknown `grid`.
+- Bring the previously host-installed `local-a-toolbox` (toolbox panel) into dgupb with the same DSH Go 0.3 compatibility range.
+- All plugins pass `dsh-go-plugin` checker `--load` with two host-side handlers available.
+
 ## v0.15.0 - 2026-12-28
 
 - New `local-office`: rewrite MAS Go's built-in `office_read` capability as a DSH Go native plugin. Pick a Word / Excel / PPT / PDF / HTML / TXT file with the system picker, let the host's LibreOffice extract text into the panel, then copy it. Temp files are per-selection and removed after extraction.

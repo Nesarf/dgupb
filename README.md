@@ -23,6 +23,7 @@ dsh-go useful plugin bundle：一组本地 dsh-go 原生插件，给手机 App �
 | `local-sweeper` | 扫雷：字符画棋盘 + 形状提示统计，桌面版在 src/ | 无 |
 | `local-mas` | MAS Go：开发服务器状态、启动与局域网地址复制面板 | 无（开发服务器可选） |
 | `local-office` | 文档读取：手机选 Word/Excel/PPT/PDF，宿主 LibreOffice 提取文字并复制 | 宿主 LibreOffice |
+| `local-a-toolbox` | 工具箱：列出现有插件及其加号/胶囊/面板入口，复制清单 | 无 |
 
 ## 安装
 
@@ -57,4 +58,5 @@ dgupb/
 
 - 插件只做 dsh-go App 内的原生界面与引擎侧逻辑，不改系统输入法、不常驻后台。
 - 胶囊入口在部分 App 版本上渲染错位，所以入口统一放在加号面板里。
+- 所有 `local-*` 插件同时声明 `>=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0`，可在 DSH Go 0.3.0-rc.2 上通过兼容检查。
 - 许可证：MIT，见 [LICENSE](LICENSE)。

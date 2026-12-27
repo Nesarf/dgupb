@@ -1,0 +1,52 @@
+{
+  "name": "local-a-toolbox",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "工具箱",
+      "en": "Toolbox"
+    },
+    "icon": "panel",
+    "contributes": {
+      "composer.tools": [
+        {
+          "id": "open",
+          "label": {
+            "zh": "工具箱",
+            "en": "Tools"
+          },
+          "icon": "panel",
+          "panel": "toolbox"
+        }
+      ],
+      "panels": [
+        {
+          "id": "toolbox",
+          "title": {
+            "zh": "工具箱",
+            "en": "Toolbox"
+          },
+          "icon": "panel",
+          "placement": [
+            "features",
+            "session.tab",
+            "chat.panel",
+            "plugin"
+          ]
+        }
+      ]
+    }
+  }
+}

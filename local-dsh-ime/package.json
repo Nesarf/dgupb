@@ -10,7 +10,7 @@
     }
   },
   "engines": {
-    "dsh": ">=0.2.1-rc.2 <0.3.0-0"
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
   },
   "dshGo": {
     "v": 1,
@@ -24,17 +24,6 @@
       "draft"
     ],
     "contributes": {
-      "composer.tools": [
-        {
-          "id": "char-table",
-          "label": {
-            "zh": "字符表",
-            "en": "Chars"
-          },
-          "icon": "text",
-          "panel": "chars"
-        }
-      ],
       "panels": [
         {
           "id": "chars",
@@ -45,8 +34,7 @@
           "icon": "text",
           "placement": [
             "features",
-            "session.tab",
-            "chat.panel"
+            "session.tab"
           ]
         }
       ]
