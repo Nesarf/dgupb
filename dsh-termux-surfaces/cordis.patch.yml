@@ -1,0 +1,9 @@
+# dsh-termux-surfaces -- one tool for the three userlands this machine has.
+#
+# It registers exactly one model-facing tool (`shell_surfaces`) because a
+# per-surface tool would spend the description budget three times to say the
+# same thing. The selection rules live in that tool's description.
+- insert:
+    - id: dsh-termux-surfaces
+      name: 'dsh-termux-surfaces'
+      config: {}

@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.17.0 - 2026-12-28
+
+- Add `dsh-termux-surfaces`: DSH tool plugin exposing the Debian-in-Termux execution surfaces
+  (Debian shells/interpreters, Termux, Android, real pty and tmux terminals) as `shell_surfaces`.
+- Add `recorder/`: the リーリア Android screen recorder built with the dgupb devkit toolchain
+  (aapt2 + d8 + apksigner, optional `devkit/ffbuild` H.264 library); build output and keystore ignored.
+- Add `tools/`: host helper scripts `start-services.sh` (Tor + VtuberMonitorLink) and `webgrab.mjs`
+  (headless Chromium page grabber), plus usage notes.
+- Add `devkit/android-harness-notes.md`: Android WebView + native core harness lessons from MAS Go.
+- Ignore `*.bak-*` and recorder build artifacts.
+
 ## v0.16.0 - 2026-12-28
 
 - Update every legacy `local-*` plugin's `engines.dsh` to accept the current `0.3.0-alpha.1 – <0.4.0-0` line, so DSH Go 0.3.0-rc.2 no longer denies them on profile startup.

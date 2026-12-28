@@ -1,0 +1,42 @@
+{
+  "name": "dsh-termux-surfaces",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "One DSH tool for a Debian-in-Termux machine's execution surfaces: the Debian shells and interpreters, the Termux userland on the Android side, the Android host commands, a real pty console, and tmux terminals.",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "termux",
+    "android",
+    "shell",
+    "pty",
+    "tmux"
+  ],
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "README.md",
+    "cordis.patch.yml",
+    "lib",
+    "test"
+  ],
+  "scripts": {
+    "test": "node test/self-test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

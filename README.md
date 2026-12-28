@@ -24,6 +24,7 @@ dsh-go useful plugin bundle：一组本地 dsh-go 原生插件，给手机 App �
 | `local-mas` | MAS Go：开发服务器状态、启动与局域网地址复制面板 | 无（开发服务器可选） |
 | `local-office` | 文档读取：手机选 Word/Excel/PPT/PDF，宿主 LibreOffice 提取文字并复制 | 宿主 LibreOffice |
 | `local-a-toolbox` | 工具箱：列出现有插件及其加号/胶囊/面板入口，复制清单 | 无 |
+| `dsh-termux-surfaces` | DSH 工具插件：Debian-in-Termux 的 shell/解释器、Termux/Android 层、pty 与 tmux 终端 | 无（需 tmux 可选） |
 
 ## 安装
 
@@ -47,8 +48,10 @@ dsh plugin --profile web add /root/workspace/dgupb/local-dsh-ime
 dgupb/
   install.sh             批量安装脚本
   assets/icon.jpg        项目图标
-  local-dsh-ime/         各插件一个目录
-  devkit/                内部构建脚本：apkbuild / newproj，无服务无界面
+  local-*/、dsh-termux-surfaces/  插件目录
+  devkit/                内部构建脚本：apkbuild / newproj / android-cc / ffbuild
+  recorder/              Android 屏幕录制器（devkit 工具链构建示例）
+  tools/                 宿主辅助脚本：start-services.sh / webgrab.mjs
   ...
 ```
 
@@ -59,4 +62,13 @@ dgupb/
 - 插件只做 dsh-go App 内的原生界面与引擎侧逻辑，不改系统输入法、不常驻后台。
 - 胶囊入口在部分 App 版本上渲染错位，所以入口统一放在加号面板里。
 - 所有 `local-*` 插件同时声明 `>=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0`，可在 DSH Go 0.3.0-rc.2 上通过兼容检查。
+## dgupb 工具
+
+| 路径 | 作用 |
+| --- | --- |
+| `recorder/` | リーリア Android 屏幕录制器：aapt2 + d8 + apksigner 构建，可选 ffmpeg H.264 |
+| `tools/start-services.sh` | 幂等启动 Tor（9050）与 VtuberMonitorLink（43110） |
+| `tools/webgrab.mjs` | 无头 Chromium 抓取标题/正文/截图（`playwright-core`） |
+| `devkit/android-harness-notes.md` | Android WebView + native core harness 的工程经验笔记 |
+
 - 许可证：MIT，见 [LICENSE](LICENSE)。
