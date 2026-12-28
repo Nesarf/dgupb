@@ -26,14 +26,25 @@ function check(label, condition, detail = '') {
 /** Mount the plugin and hand back the tool definition. */
 function mount() {
   const tools = [];
+  const disposers = [];
   const ctx = {
     tools: { register: (definition) => (tools.push(definition), () => {}) },
-    effect: (fn) => fn(),
+    effect: (fn) => {
+      const dispose = fn();
+      if (typeof dispose === 'function') disposers.push(dispose);
+    },
     logger: { warn() {} },
   };
   apply(ctx, {});
   if (tools.length !== 1) throw new Error(`expected one tool, got ${tools.length}`);
-  return tools[0];
+  return {
+    tool: tools[0],
+    dispose() {
+      for (const dispose of disposers.reverse()) {
+        try { dispose(); } catch { /* ignore */ }
+      }
+    },
+  };
 }
 
 const surfaces = resolveSurfaces();
@@ -54,7 +65,8 @@ check('only pty and tmux are interactive', Object.entries(surfaces).filter(([, s
 
 // ---- every present face actually runs ----------------------------------
 process.stdout.write('\nfaces\n');
-const tool = mount();
+const mounted = mount();
+const tool = mounted.tool;
 
 for (const [id, spec] of present) {
   if (id === 'pty' || id === 'tmux') continue;
@@ -132,13 +144,15 @@ if (surfaces.tmux.present) {
 // ---- versions -----------------------------------------------------------
 process.stdout.write('\nversions\n');
 const versions = await tool.execute({ action: 'versions' });
-check('versions answers for the shells', versions.ok === true && /bash/.test(versions.message) && /zsh/.test(versions.message), versions.message?.slice(0, 200));
+const versioned = present.filter(([, spec]) => typeof spec.versionText === 'string').map(([id]) => id);
+check('versions answers for the shells', versions.ok === true && versioned.length > 0 && versioned.every((id) => new RegExp(`(^|\\n)${id}\\s`).test(versions.message)), versions.message?.slice(0, 200));
 
 // ---- the report ---------------------------------------------------------
 process.stdout.write('\nreport\n');
 const report = await tool.execute({ action: 'surfaces' });
 check('surfaces report names the worlds', report.ok === true && /debian:/.test(report.message) && /android:/.test(report.message));
 
+mounted.dispose();
 process.stdout.write(`\n${passed} passed, ${failed} failed\n`);
 if (failed > 0) {
   process.stdout.write(`${failures.map((line) => `  - ${line}`).join('\n')}\n`);
